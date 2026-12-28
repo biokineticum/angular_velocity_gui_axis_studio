@@ -1,0 +1,13 @@
+channel,value_type,all_rows_count,all_rows_peak_abs_deg_s,all_rows_peak_source_frame,motion_rows_count,motion_rows_peak_abs_deg_s,motion_rows_peak_source_frame,motion_source_frames_changed_by_row0
+LeftLeg.Xrotation,raw_euler_channel_angular_velocity_deg_s,317,694.102,262,316,694.102,262,
+LeftLeg.Yrotation,raw_euler_channel_angular_velocity_deg_s,317,250.474,262,316,250.474,262,
+LeftLeg.Zrotation,raw_euler_channel_angular_velocity_deg_s,317,115.991,270,316,115.991,270,
+RightLeg.Xrotation,raw_euler_channel_angular_velocity_deg_s,317,573.125,198,316,573.125,198,1 2 3
+RightLeg.Yrotation,raw_euler_channel_angular_velocity_deg_s,317,206.624,198,316,206.624,198,1 2 3
+RightLeg.Zrotation,raw_euler_channel_angular_velocity_deg_s,317,113.267,206,316,113.267,206,1 2 3
+LeftUpLeg.Xrotation,raw_euler_channel_angular_velocity_deg_s,317,297.63,137,316,297.63,137,1 2
+LeftUpLeg.Yrotation,raw_euler_channel_angular_velocity_deg_s,317,164.665,306,316,164.665,306,1 2
+LeftUpLeg.Zrotation,raw_euler_channel_angular_velocity_deg_s,317,186.763,264,316,186.763,264,1 2 3
+RightUpLeg.Xrotation,raw_euler_channel_angular_velocity_deg_s,317,261.304,199,316,261.304,199,1 2 3
+RightUpLeg.Yrotation,raw_euler_channel_angular_velocity_deg_s,317,187.544,112,316,187.544,112,
+RightUpLeg.Zrotation,raw_euler_channel_angular_velocity_deg_s,317,197.744,264,316,197.744,264,1 2 3

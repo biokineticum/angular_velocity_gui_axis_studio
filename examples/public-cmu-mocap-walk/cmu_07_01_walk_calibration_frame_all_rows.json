@@ -1,0 +1,15 @@
+{
+  "input_file": "cmu_07_01_walk.bvh",
+  "frame_time_s": 0.0083333,
+  "dt_used_s": 0.008333,
+  "source_rows": 317,
+  "exported_rows": 317,
+  "skip_calibration_frame_requested": false,
+  "calibration_frame_excluded": false,
+  "first_exported_source_frame": 0,
+  "time_origin": "time_s = 0.0 at source_frame 0",
+  "method": "numpy.gradient over frame_time + scipy.signal.medfilt(kernel_size=5)",
+  "row0_likely_prepended_calibration_frame": true,
+  "detection": "cmu_prepended_calibration_pose",
+  "reason": "row 0 rotation channels equal the fixed CMU calibration pose (LeftUpLeg.Zrotation -21, RightUpLeg.Zrotation 21, Neck.Xrotation -16, Neck1.Xrotation 21, Head.Xrotation 11, LeftArm.Zrotation -8, RightArm.Zrotation 8, all other rotations 0); root position equals row 1"
+}
