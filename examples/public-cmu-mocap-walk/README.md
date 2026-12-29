@@ -56,6 +56,8 @@ Regression tests (repository root): `python -m unittest discover -s tests -v`
 
 ## Automatic detection of leading calibration / T-pose frames
 
+Usage instructions, the detection rule and risks and limitations: [CALIBRATION_FRAME_DETECTION.md](../../CALIBRATION_FRAME_DETECTION.md).
+
 `bvh_angular_velocity_calibration.py` now detects a **block of leading calibration / T-pose rows** automatically (0, 1 or several rows). By default the block is skipped, so the angular velocity is differentiated only over the motion rows and `time_s` starts at 0.0 on the first motion row.
 
 **Detection rule** (rotation channels only; angles compared modulo 360°, so Euler wrap-around is not treated as a jump):

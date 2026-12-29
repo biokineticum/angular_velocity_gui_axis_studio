@@ -35,6 +35,10 @@ build.bat
 
 Output: `dist\MocapAnalysis.exe`
 
+## BVH calibration / T-pose frames (offline example)
+
+The offline script `examples/public-cmu-mocap-walk/bvh_angular_velocity_calibration.py` detects leading calibration / T-pose frames automatically (on by default). Usage instructions, the detection rule and risks are in [CALIBRATION_FRAME_DETECTION.md](CALIBRATION_FRAME_DETECTION.md). `mocap_gui.py` is not affected.
+
 ---
 
 ## Author
