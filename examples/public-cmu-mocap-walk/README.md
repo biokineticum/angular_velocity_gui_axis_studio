@@ -53,3 +53,40 @@ python bvh_angular_velocity_calibration.py cmu_07_01_walk.bvh --out-dir /tmp/cmu
 ```
 
 Regression tests (repository root): `python -m unittest discover -s tests -v`
+
+## Automatic detection of leading calibration / T-pose frames
+
+Usage instructions, the detection rule and risks and limitations: [CALIBRATION_FRAME_DETECTION.md](../../CALIBRATION_FRAME_DETECTION.md).
+
+`bvh_angular_velocity_calibration.py` now detects a **block of leading calibration / T-pose rows** automatically (0, 1 or several rows). By default the block is skipped, so the angular velocity is differentiated only over the motion rows and `time_s` starts at 0.0 on the first motion row.
+
+**Detection rule** (rotation channels only; angles compared modulo 360°, so Euler wrap-around is not treated as a jump):
+
+1. **Rest / T-pose frame:** at least 80% of the rotation channels are within 2° of 0. BVH rotations are relative to the skeleton rest pose, normally a T-pose for human skeletons. The fixed CMU calibration pose still has about 92% of its rotation channels near 0.
+2. **Leading block:** count the leading rows that are rest / T-pose frames and, from the second row on, are near-identical to row 0 (at least 95% of rotation channels within 1° of row 0).
+3. **Discontinuity:** the block is accepted only if the step to the next row changes more than 2° in at least 25% of the rotation channels, and that fraction is at least 3× the median fraction over the next 30 motion steps.
+
+| File | Leading calibration frames detected |
+| --- | --- |
+| `cmu_07_01_walk.bvh` (CMU) | **1** (source row 0) |
+| Derived copy of `07_01` with row 0 removed | **0** |
+| Derived copy of `07_01` with row 0 repeated (3 leading calibration rows) | **3** |
+| `../../take003_chr01.bvh` (Axis Studio, all-zero-rotation bind pose in row 0) | **1** |
+| Derived copy of `take003_chr01.bvh` with row 0 removed | **0** |
+
+The derived copies are made from the real files only by deleting or repeating row 0; they are test fixtures, not separate recordings.
+
+| Option | Behaviour |
+| --- | --- |
+| (default) | Automatic detection: the detected leading calibration rows are excluded; `frame` and `source_frame` keep the original 0-based BVH row index. |
+| `--keep-calibration-frames` | Disables automatic detection; every row is kept and the published `cmu_07_01_walk_angular_velocity.csv` is reproduced. |
+| `--skip-calibration-frame` | Earlier manual option, unchanged: excludes row 0 only, and only if row 0 was flagged. |
+
+For `07_01` the default automatic result equals the earlier motion-rows result: `cmu_07_01_walk_angular_velocity_auto.csv` is identical to `cmu_07_01_walk_angular_velocity_motion_rows.csv` (316 rows, first `source_frame` 1). `cmu_07_01_walk_calibration_frame_auto.json` records the detected count. The peak summary is unchanged.
+
+```bash
+python bvh_angular_velocity_calibration.py cmu_07_01_walk.bvh --out-dir /tmp/cmu-av
+python bvh_angular_velocity_calibration.py cmu_07_01_walk.bvh --out-dir /tmp/cmu-av --keep-calibration-frames
+```
+
+**Limitations.** A recording that really starts with the subject holding a T-pose, followed by a sudden movement of many joints, could be trimmed; use `--keep-calibration-frames` in that case. A prepended pose far from the rest pose would not be found. The thresholds were checked on the files above and on the CMU `13_39` jump and Axis Studio squat files in `biokineticum/biomechanics-lab-skills`.

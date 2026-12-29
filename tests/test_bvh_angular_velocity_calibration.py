@@ -28,8 +28,9 @@ class TestAngularVelocityCalibrationFrame(unittest.TestCase):
         self.assertTrue(det["row0_likely_prepended_calibration_frame"])
         self.assertEqual(det["detection"], "cmu_prepended_calibration_pose")
 
-    def test_default_reproduces_published_example(self):
-        table, _, meta = b.compute(WALK)
+    def test_keep_calibration_frames_reproduces_published_example(self):
+        table, _, meta = b.compute(WALK, keep_calibration_frames=True)
+        self.assertEqual(meta["calibration_mode"], "keep_all_rows")
         self.assertFalse(meta["calibration_frame_excluded"])
         with open(EX / "cmu_07_01_walk_angular_velocity.csv", encoding="utf-8-sig") as fh:
             pub = list(csv.DictReader(fh))
